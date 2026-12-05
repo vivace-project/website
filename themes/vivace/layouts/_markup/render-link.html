@@ -1,0 +1,3 @@
+{{- /* Links in Markdown (content, markdownify): links to other sites open in a new tab. */ -}}
+<a href="{{ .Destination | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ with partial "external.html" .Destination }} target="_blank" rel="noopener"{{ end }}>{{ .Text }}</a>
+{{- /* no trailing newline */ -}}

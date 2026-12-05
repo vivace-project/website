@@ -1,0 +1,9 @@
+{{ with .Params.platform }}
+<section class="platform" aria-label="Platform">
+  <ul class="container platform__list">
+    {{- range . }}
+    <li>{{ partial "icon.html" (dict "name" "check" "size" 16 "stroke" "2.5") }}{{ . }}</li>
+    {{- end }}
+  </ul>
+</section>
+{{ end }}

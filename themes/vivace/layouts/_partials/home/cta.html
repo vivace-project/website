@@ -1,0 +1,15 @@
+{{ with .Params.cta }}
+<section class="cta-wrap">
+  <div class="container cta">
+    {{ partial "logo.html" (dict "size" 420 "opacity" "1" "color" "rgba(255,255,255,0.07)" "class" "cta__mark") }}
+    <div class="cta__text">
+      <h2 class="h2 h2--smaller">{{ .title }}</h2>
+      <p>{{ .text }}</p>
+    </div>
+    <div class="cta__actions">
+      {{ with .primary }}<a class="btn btn--light" href="{{ .url }}"{{ with partial "external.html" .url }} target="_blank" rel="noopener"{{ end }}>{{ .label }}</a>{{ end }}
+      {{ with .secondary }}<a class="btn btn--outline-light" href="{{ .url }}"{{ with partial "external.html" .url }} target="_blank" rel="noopener"{{ end }}>{{ .label }}</a>{{ end }}
+    </div>
+  </div>
+</section>
+{{ end }}

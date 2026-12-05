@@ -1,0 +1,61 @@
+baseURL = "https://vivace-project.org/"
+locale = "en"
+title = "Vivace"
+theme = "vivace"
+enableRobotsTXT = true
+disableKinds = ["taxonomy", "term", "RSS"]
+
+[params]
+  tagline = "Built to evolve"
+  description = "An open ecosystem of Symfony bundles for long-lived business applications, with a lean admin framework at its core."
+  github = "https://github.com/vivace-project"
+  socialImage = "images/screens/dashboard@2x.webp"
+  footerText = "Built to evolve."
+  footerOrigin = "Initiated by [Byteworks GmbH](https://byteworks.ch)."
+
+[menus]
+  [[menus.main]]
+    name = "Tour"
+    url = "/#tour"
+    weight = 10
+  [[menus.main]]
+    name = "Packages"
+    url = "/#packages"
+    weight = 20
+  [[menus.main]]
+    name = "Get started"
+    url = "/#start"
+    weight = 30
+  [[menus.main]]
+    name = "Principles"
+    url = "/#principles"
+    weight = 40
+  [[menus.main]]
+    name = "Docs"
+    url = "https://docs.vivace-project.org/"
+    weight = 50
+
+  [[menus.footer]]
+    name = "Docs"
+    url = "https://docs.vivace-project.org/"
+    weight = 5
+  [[menus.footer]]
+    name = "GitHub"
+    url = "https://github.com/vivace-project"
+    weight = 10
+  [[menus.footer]]
+    name = "Contributing"
+    url = "https://github.com/vivace-project/core/blob/main/CONTRIBUTING.md"
+    weight = 20
+  [[menus.footer]]
+    name = "Security"
+    url = "https://github.com/vivace-project/core/blob/main/SECURITY.md"
+    weight = 30
+  [[menus.footer]]
+    name = "Governance"
+    url = "https://github.com/vivace-project/core/blob/main/GOVERNANCE.md"
+    weight = 40
+
+[markup]
+  [markup.highlight]
+    noClasses = false

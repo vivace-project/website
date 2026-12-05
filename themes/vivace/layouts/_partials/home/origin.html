@@ -1,0 +1,16 @@
+{{ with .Params.origin }}
+<section class="section" aria-labelledby="origin">
+  <div class="container origin">
+    <div class="origin__head">
+      <span class="eyebrow">{{ .eyebrow }}</span>
+      <h2 class="h2 h2--smaller" id="origin">{{ .title }}</h2>
+      {{ with .note }}<p class="origin__note">{{ . }}</p>{{ end }}
+    </div>
+    <div class="origin__text">
+      {{- range .paragraphs }}
+      <p>{{ . | markdownify }}</p>
+      {{- end }}
+    </div>
+  </div>
+</section>
+{{ end }}

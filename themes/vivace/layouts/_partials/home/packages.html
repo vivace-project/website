@@ -1,0 +1,45 @@
+{{ with .Params.packages }}
+<section class="section section--dark" id="packages">
+  <div class="container stack stack--56">
+    <div class="intro">
+      <span class="eyebrow eyebrow--light">{{ .eyebrow }}</span>
+      <h2 class="h2">{{ .title }}</h2>
+      <p class="lead lead--dark">{{ .text }}</p>
+    </div>
+
+    <div class="package-grid">
+      {{ with .core }}
+      <div class="package-card">
+        <div class="package-card__head">
+          <h3>{{ .title }}</h3>
+          <p>{{ .text }}</p>
+        </div>
+        <ul class="package-list">
+          {{- range .items }}
+          <li><span class="package-list__name">{{ .name }}</span><span class="package-list__text">{{ .text }}</span></li>
+          {{- end }}
+        </ul>
+      </div>
+      {{ end }}
+
+      {{ with .ecosystem }}
+      <div class="package-card">
+        <div class="package-card__head">
+          <h3>{{ .title }}</h3>
+          <p>{{ .text }}</p>
+        </div>
+        <ul class="bundle-list">
+          {{- range .items }}
+          <li class="bundle">
+            <span class="bundle__icon">{{ partial "icon.html" (dict "name" .icon "size" 20) }}</span>
+            <span class="bundle__body"><span class="bundle__name">{{ .name }}</span><span class="bundle__text">{{ .text }}</span></span>
+          </li>
+          {{- end }}
+        </ul>
+        {{ with .note }}<p class="package-card__note">{{ . }}</p>{{ end }}
+      </div>
+      {{ end }}
+    </div>
+  </div>
+</section>
+{{ end }}

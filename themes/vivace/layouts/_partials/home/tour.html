@@ -1,0 +1,31 @@
+{{ with .Params.tour }}
+<section class="section" id="tour">
+  <div class="container stack stack--40">
+    <div class="split-head">
+      <div class="split-head__main">
+        <span class="eyebrow">{{ .eyebrow }}</span>
+        <h2 class="h2">{{ .title }}</h2>
+      </div>
+      <p class="lead split-head__aside">{{ .text }}</p>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="{{ .tabsLabel }}" data-tabs>
+      {{- range $i, $screen := .screens }}
+      <button class="tab" type="button" role="tab" id="tab-{{ .id }}" aria-controls="panel-{{ .id }}" aria-selected="{{ if eq $i 0 }}true{{ else }}false{{ end }}"{{ if ne $i 0 }} tabindex="-1"{{ end }}>{{ .tab }}</button>
+      {{- end }}
+    </div>
+
+    {{- range $i, $screen := .screens }}
+    <div class="tour-panel{{ if eq $i 0 }} is-active{{ end }}" role="tabpanel" id="panel-{{ .id }}" aria-labelledby="tab-{{ .id }}" tabindex="0">
+      <div class="tour-panel__head">
+        <h3>{{ .title }}</h3>
+        <p>{{ .text }}</p>
+      </div>
+      {{ partial "screen.html" (dict "image" .image "alt" .alt "class" "screen--tour") }}
+    </div>
+    {{- end }}
+
+    {{ with .note }}<p class="note">{{ . }}</p>{{ end }}
+  </div>
+</section>
+{{ end }}

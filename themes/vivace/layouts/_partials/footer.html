@@ -1,0 +1,17 @@
+<footer class="site-footer">
+  <div class="container site-footer__inner">
+    <a class="footer-brand" href="{{ "/" | relURL }}" aria-label="{{ site.Title }} home">
+      {{ partial "logo.html" (dict "size" 40 "opacity" "0.6") }}
+      <span class="footer-brand__text">
+        <span class="footer-brand__word">vivace</span>
+        <span class="footer-brand__project">project</span>
+      </span>
+    </a>
+    <nav class="footer-nav" aria-label="Footer">
+      {{- range site.Menus.footer }}
+      <a href="{{ .URL | relURL }}"{{ with partial "external.html" .URL }} target="_blank" rel="noopener"{{ end }}>{{ .Name }}</a>
+      {{- end }}
+    </nav>
+    <p class="site-footer__meta">{{ site.Params.footerText | markdownify }}<br>{{ site.Params.footerOrigin | markdownify }}</p>
+  </div>
+</footer>

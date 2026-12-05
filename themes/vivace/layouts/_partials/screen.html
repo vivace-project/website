@@ -1,0 +1,20 @@
+{{- $base := printf "images/screens/%s" .image -}}
+{{- $one := printf "%s.webp" $base | relURL -}}
+{{- $two := printf "%s@2x.webp" $base | relURL -}}
+<figure class="screen{{ with .class }} {{ . }}{{ end }}">
+  {{- with .url }}
+  <div class="screen__bar" aria-hidden="true">
+    <span class="screen__dot"></span><span class="screen__dot"></span><span class="screen__dot"></span>
+    <span class="screen__url">{{ . }}</span>
+  </div>
+  {{- end }}
+  {{- $dark := printf "static/images/screens/%s-dark.webp" .image }}
+  {{- if fileExists $dark }}
+  {{- $darkOne := printf "%s-dark.webp" $base | relURL -}}
+  {{- $darkTwo := printf "%s-dark@2x.webp" $base | relURL }}
+  <img class="screen__image screen__image--light" src="{{ $one }}" srcset="{{ $one }} 1280w, {{ $two }} 2560w" sizes="(min-width: 1264px) 1200px, calc(100vw - 40px)" width="1280" height="720" alt="{{ .alt }}"{{ if .eager }} fetchpriority="high"{{ else }} loading="lazy"{{ end }} decoding="async">
+  <img class="screen__image screen__image--dark" src="{{ $darkOne }}" srcset="{{ $darkOne }} 1280w, {{ $darkTwo }} 2560w" sizes="(min-width: 1264px) 1200px, calc(100vw - 40px)" width="1280" height="720" alt="{{ .alt }}" loading="lazy" decoding="async">
+  {{- else }}
+  <img class="screen__image" src="{{ $one }}" srcset="{{ $one }} 1280w, {{ $two }} 2560w" sizes="(min-width: 1264px) 1200px, calc(100vw - 40px)" width="1280" height="720" alt="{{ .alt }}"{{ if .eager }} fetchpriority="high"{{ else }} loading="lazy"{{ end }} decoding="async">
+  {{- end }}
+</figure>

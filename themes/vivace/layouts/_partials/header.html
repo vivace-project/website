@@ -1,0 +1,52 @@
+{{- /* Links within the site on the left, links to other sites on the right next to GitHub, in a new tab. On small
+  screens, all of them are in the menu behind the button on the right. */ -}}
+{{- $internal := slice }}
+{{- $external := slice }}
+{{- range site.Menus.main }}
+  {{- if partial "external.html" .URL }}{{ $external = $external | append . }}{{ else }}{{ $internal = $internal | append . }}{{ end }}
+{{- end }}
+<header class="site-header">
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="{{ "/" | relURL }}" aria-label="{{ site.Title }} home">
+      {{ partial "logo.html" (dict "size" 34) }}
+      <span class="brand__word">vivace</span>
+    </a>
+    <div class="nav__links">
+      {{- range $internal }}
+      <a href="{{ .URL | relURL }}">{{ .Name }}</a>
+      {{- end }}
+    </div>
+    <div class="nav__away">
+      {{- range $external }}
+      <a href="{{ .URL }}" target="_blank" rel="noopener">{{ .Name }}</a>
+      {{- end }}
+    </div>
+    <a class="btn btn--dark btn--small nav__cta" href="{{ site.Params.github }}" target="_blank" rel="noopener">
+      {{ partial "icon.html" (dict "name" "branch") }}
+      GitHub
+    </a>
+    <button class="mode-toggle" type="button" data-mode-toggle data-mode="auto" aria-label="Color mode: automatic" title="Color mode: automatic">
+      {{ partial "icon.html" (dict "name" "contrast" "class" "icon--auto") }}
+      {{ partial "icon.html" (dict "name" "sun" "class" "icon--light") }}
+      {{ partial "icon.html" (dict "name" "moon" "class" "icon--dark") }}
+    </button>
+    <details class="nav__menu" data-nav-menu>
+      <summary class="nav__burger" aria-label="Menu" title="Menu">
+        {{ partial "icon.html" (dict "name" "menu" "size" 20 "class" "icon--open") }}
+        {{ partial "icon.html" (dict "name" "close" "size" 20 "class" "icon--close") }}
+      </summary>
+      <div class="nav__panel">
+        {{- range $internal }}
+        <a href="{{ .URL | relURL }}">{{ .Name }}</a>
+        {{- end }}
+        {{- with $internal }}
+        <hr>
+        {{- end }}
+        {{- range $external }}
+        <a href="{{ .URL }}" target="_blank" rel="noopener">{{ .Name }}</a>
+        {{- end }}
+        <a href="{{ site.Params.github }}" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </details>
+  </nav>
+</header>

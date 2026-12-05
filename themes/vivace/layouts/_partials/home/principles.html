@@ -1,0 +1,19 @@
+{{ with .Params.principles }}
+<section class="section section--paper" id="principles">
+  <div class="container stack stack--48">
+    <div class="intro intro--narrow">
+      <span class="eyebrow">{{ .eyebrow }}</span>
+      <h2 class="h2 h2--small">{{ .title }}</h2>
+    </div>
+    <ol class="principles">
+      {{- range $i, $item := .items }}
+      <li class="principle">
+        <span class="principle__number">{{ printf "%02d" (add $i 1) }}</span>
+        <h3>{{ .title }}</h3>
+        <p>{{ .text }}</p>
+      </li>
+      {{- end }}
+    </ol>
+  </div>
+</section>
+{{ end }}

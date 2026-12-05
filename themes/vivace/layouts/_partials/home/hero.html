@@ -1,0 +1,50 @@
+{{ with .Params.hero }}
+<section class="hero" id="top">
+  <div class="container hero__intro">
+    <p class="pill"><span class="pill__dot"></span>{{ .status }}</p>
+    <h1 class="hero__title">{{ .title }} <span>{{ .highlight }}</span></h1>
+    <p class="hero__text">{{ .text }}</p>
+    <div class="hero__actions">
+      {{ with .primary }}<a class="btn btn--primary" href="{{ .url }}"{{ with partial "external.html" .url }} target="_blank" rel="noopener"{{ end }}>{{ .label }}{{ partial "icon.html" (dict "name" "arrow-right" "stroke" "2.2") }}</a>{{ end }}
+      {{ with .secondary }}<a class="btn btn--ghost" href="{{ .url }}"{{ with partial "external.html" .url }} target="_blank" rel="noopener"{{ end }}>{{ .label }}</a>{{ end }}
+    </div>
+    {{ with .install }}
+    <div class="install">
+      <code class="install__cmd"><span class="install__prompt">$</span>{{ . }}</code>
+      {{ with $.Params.hero.installNote }}<span class="install__note">{{ . }}</span>{{ end }}
+    </div>
+    {{ end }}
+  </div>
+
+  <div class="container hero__stage">
+    <svg class="hero__bars" viewBox="4 24 31 44" aria-hidden="true" focusable="false">
+      <g fill="#0B8C78" fill-opacity="0.16">
+        <polygon points="8.2,26.5 20.2,26.5 22.6,33.5 10.6,33.5"></polygon>
+        <polygon points="5.6,42.5 25.6,42.5 28,49.5 8,49.5"></polygon>
+        <polygon points="16,58.5 31,58.5 33.4,65.5 18.4,65.5"></polygon>
+      </g>
+    </svg>
+    {{ with .screen }}{{ partial "screen.html" (dict "image" .image "alt" .alt "url" .url "eager" true "class" "screen--hero") }}{{ end }}
+
+    {{ with .audit }}
+    <div class="float float--audit" aria-hidden="true">
+      <span class="float__icon">{{ partial "icon.html" (dict "name" "history") }}</span>
+      <span class="float__body">
+        <span class="float__title">{{ .title }}</span>
+        <span class="float__text">{{ .text }}</span>
+        <span class="float__meta">{{ .meta }}</span>
+      </span>
+    </div>
+    {{ end }}
+
+    {{ with .messenger }}
+    <div class="float float--messenger" aria-hidden="true">
+      <span class="float__label">{{ .label }}</span>
+      <span class="float__value">{{ .value }}</span>
+      <span class="float__caption">{{ .text }}</span>
+      <span class="float__row"><span class="float__badge">{{ .failed }}</span><span class="float__action">{{ .action }}</span></span>
+    </div>
+    {{ end }}
+  </div>
+</section>
+{{ end }}

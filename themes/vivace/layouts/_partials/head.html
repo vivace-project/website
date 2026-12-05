@@ -1,0 +1,46 @@
+{{- $description := or .Description site.Params.description -}}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ if .IsHome }}{{ site.Title }}, {{ site.Params.tagline | lower }}{{ else }}{{ .Title }} - {{ site.Title }}{{ end }}</title>
+<meta name="description" content="{{ $description }}">
+<link rel="canonical" href="{{ with .Params.canonical }}{{ . | absURL }}{{ else }}{{ .Permalink }}{{ end }}">
+<link rel="icon" href="{{ "images/favicon.svg" | relURL }}" type="image/svg+xml">
+<meta name="theme-color" content="#F4F3EF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111216" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:title" content="{{ if .IsHome }}{{ site.Title }}, {{ site.Params.tagline | lower }}{{ else }}{{ .Title }}{{ end }}">
+<meta property="og:description" content="{{ $description }}">
+<meta property="og:url" content="{{ .Permalink }}">
+{{- with site.Params.socialImage }}
+<meta property="og:image" content="{{ . | absURL }}">
+<meta name="twitter:card" content="summary_large_image">
+{{- end }}
+<script>
+document.documentElement.classList.replace('no-js', 'js');
+// the color mode the visitor picked, before the first paint (main.js has the toggle)
+try { const mode = localStorage.getItem('vivace-color-mode'); if (mode === 'light' || mode === 'dark') { document.documentElement.dataset.theme = mode; } } catch (error) {}
+</script>
+{{- $fonts := slice
+  (dict "family" "Inter" "weight" "400" "style" "normal" "file" "inter-latin-400-normal.woff2")
+  (dict "family" "Inter" "weight" "500" "style" "normal" "file" "inter-latin-500-normal.woff2")
+  (dict "family" "Inter" "weight" "600" "style" "normal" "file" "inter-latin-600-normal.woff2")
+  (dict "family" "Inter" "weight" "700" "style" "normal" "file" "inter-latin-700-normal.woff2")
+  (dict "family" "Space Grotesk" "weight" "500" "style" "normal" "file" "space-grotesk-latin-500-normal.woff2")
+  (dict "family" "Space Grotesk" "weight" "600" "style" "normal" "file" "space-grotesk-latin-600-normal.woff2")
+  (dict "family" "Space Grotesk" "weight" "700" "style" "normal" "file" "space-grotesk-latin-700-normal.woff2")
+  (dict "family" "Plus Jakarta Sans" "weight" "800" "style" "italic" "file" "plus-jakarta-sans-latin-800-italic.woff2")
+  (dict "family" "JetBrains Mono" "weight" "400" "style" "normal" "file" "jetbrains-mono-latin-400-normal.woff2")
+  (dict "family" "JetBrains Mono" "weight" "500" "style" "normal" "file" "jetbrains-mono-latin-500-normal.woff2")
+}}
+<link rel="preload" href="{{ "fonts/inter-latin-400-normal.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ "fonts/space-grotesk-latin-600-normal.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+<style>
+{{- range $fonts }}
+@font-face { font-family: "{{ .family }}"; font-style: {{ .style | safeCSS }}; font-weight: {{ .weight | safeCSS }}; font-display: swap; src: url("{{ printf "fonts/%s" .file | relURL }}") format("woff2"); }
+{{- end }}
+</style>
+{{- $css := resources.Get "css/main.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+{{- /* for sites built on the theme (the documentation): their own stylesheets and scripts */}}
+{{- partial "head-extra.html" . }}

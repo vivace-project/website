@@ -1,0 +1,27 @@
+{{ with .Params.start }}
+<section class="section" id="start">
+  <div class="container start">
+    <div class="start__text">
+      <span class="eyebrow">{{ .eyebrow }}</span>
+      <h2 class="h2 h2--small">{{ .title }}</h2>
+      <p class="lead">{{ .text }}</p>
+      {{ with .steps }}
+      <ol class="steps">
+        {{- range $i, $step := . }}
+        <li><span class="steps__number">{{ printf "%02d" (add $i 1) }}</span><span>{{ $step | markdownify }}</span></li>
+        {{- end }}
+      </ol>
+      {{ end }}
+    </div>
+    {{ with .code }}
+    <div class="code-card">
+      <div class="code-card__bar" aria-hidden="true">
+        <span class="code-card__dot"></span><span class="code-card__dot"></span><span class="code-card__dot"></span>
+        <span class="code-card__file">{{ $.Params.start.file }}</span>
+      </div>
+      {{ transform.Highlight . "php" "noClasses=false" }}
+    </div>
+    {{ end }}
+  </div>
+</section>
+{{ end }}

@@ -1,0 +1,3 @@
+{{- /* "external" when the URL leads to another host than the site: such links open in a new tab. */ -}}
+{{- $url := urls.Parse . -}}
+{{- if and $url.Host (ne $url.Host (urls.Parse site.BaseURL).Host) }}external{{ end -}}

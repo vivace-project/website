@@ -1,0 +1,11 @@
+# The workflow actions are pinned to commit SHAs; Dependabot keeps them current.
+# Hugo's version is in the CI workflow, which Dependabot does not see.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    # a new release waits a week, so that a compromised one is found before it is taken
+    cooldown:
+      default-days: 7
