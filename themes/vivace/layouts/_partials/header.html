@@ -7,10 +7,7 @@
 {{- end }}
 <header class="site-header">
   <nav class="nav" aria-label="Main">
-    <a class="brand" href="{{ "/" | relURL }}" aria-label="{{ site.Title }} home">
-      {{ partial "logo.html" (dict "size" 34) }}
-      <span class="brand__word">vivace</span>
-    </a>
+    {{ partial "brand.html" dict }}
     <div class="nav__links">
       {{- range $internal }}
       <a href="{{ .URL | relURL }}">{{ .Name }}</a>

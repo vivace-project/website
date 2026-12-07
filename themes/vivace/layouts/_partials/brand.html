@@ -1,0 +1,8 @@
+{{- /* The logo with "vivace project" next to it, the same in the header and the footer. */ -}}
+<a class="brand{{ with .class }} {{ . }}{{ end }}" href="{{ "/" | relURL }}" aria-label="{{ site.Title }} home">
+  {{ partial "logo.html" (dict "size" 40 "opacity" .opacity) }}
+  <span class="brand__text">
+    <span class="brand__word">vivace</span>
+    <span class="brand__project">project</span>
+  </span>
+</a>
