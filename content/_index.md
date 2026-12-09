@@ -3,7 +3,7 @@ title: "Vivace"
 description: "An open ecosystem of Symfony bundles for long-lived business applications, with a lean admin framework at its core."
 
 hero:
-  status: "Open source - MIT licensed - First stable release in preparation"
+  status: "Open source - MIT licensed - Version 1.0 released"
   title: "Built to"
   highlight: "evolve."
   text: "Vivace is an open ecosystem of Symfony bundles for long-lived business applications. At its core is a lean admin framework built from the Sonata Project, and around it grow independent bundles proven in production."
@@ -14,7 +14,7 @@ hero:
     label: "Take the tour"
     url: "#tour"
   install: "composer require vivace-project/admin-bundle"
-  installNote: "Packages will be published on Packagist with version 1.0."
+  installNote: "Version 1.0 is available on Packagist."
   screen:
     image: "dashboard"
     url: "localhost:8000/admin/dashboard"
