@@ -42,7 +42,7 @@ tour:
   title: "Complex back offices, calmly handled."
   text: "Lists, filters, forms, exports, permissions and dashboards come with the core. The adminlte-theme-bundle gives them a modern face with light and dark mode, and every screen stays yours to extend."
   tabsLabel: "Choose a screen"
-  note: "Screenshots of the Vivace demo, with example data. Messenger Insight is a preview of a planned bundle."
+  note: "Screenshots of the Vivace demo, with example data; run it yourself with `vivace demo`. Messenger Insight is a preview of a planned bundle."
   screens:
     - id: "lists"
       tab: "Lists"
@@ -130,7 +130,7 @@ start:
   title: "An admin class is all it takes."
   text: "Describe lists, filters and forms in plain PHP. Vivace builds the screens, routes, permissions and exports around them. Requires PHP 8.2 or higher and Symfony 7.4 LTS or 8.x."
   steps:
-    - "Require `admin-bundle` and `admin-orm-bundle`"
+    - "Create a project with `vivace new`, or require `admin-bundle` and `admin-orm-bundle`"
     - "Write an admin class for your entity"
     - "Add the adminlte-theme-bundle for the look shown above"
   file: "src/Admin/OrderAdmin.php"

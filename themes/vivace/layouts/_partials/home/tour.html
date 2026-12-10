@@ -25,7 +25,7 @@
     </div>
     {{- end }}
 
-    {{ with .note }}<p class="note">{{ . }}</p>{{ end }}
+    {{ with .note }}<p class="note">{{ . | markdownify }}</p>{{ end }}
   </div>
 </section>
 {{ end }}
