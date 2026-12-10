@@ -42,7 +42,7 @@ tour:
   title: "Complex back offices, calmly handled."
   text: "Lists, filters, forms, exports, permissions and dashboards come with the core. The adminlte-theme-bundle gives them a modern face with light and dark mode, and every screen stays yours to extend."
   tabsLabel: "Choose a screen"
-  note: "Screenshots of the Vivace demo, with example data; run it yourself with `vivace demo`. Messenger Insight is a preview of a planned bundle."
+  note: "Screenshots of the Vivace demo, with example data; run it yourself with `vivace demo`."
   screens:
     - id: "lists"
       tab: "Lists"
@@ -79,7 +79,7 @@ tour:
       title: "Messenger Insight"
       text: "Watch transports, queues and scheduled tasks. See what failed and why, then retry with one click. Part of the ecosystem and usable on its own."
       image: "messenger"
-      alt: "Messenger Insight overview with throughput per hour, transports and failed messages"
+      alt: "Messenger Insight dashboard with the key figures of the last 24 hours, failed messages and the throughput per hour"
 
 packages:
   eyebrow: "Two roots, one home"
